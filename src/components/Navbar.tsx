@@ -68,7 +68,7 @@ export function Navbar({
           className="font-display inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap text-[0.9375rem] font-semibold tracking-[-0.015em] text-zinc-900 transition-opacity duration-150 hover:opacity-75 active:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d4ed8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f8f8f7] dark:text-zinc-100 dark:focus-visible:ring-[#60a5fa] dark:focus-visible:ring-offset-[#0e0e10]"
         >
           <img
-            src="/files/logo.svg"
+            src="./files/logo.svg"
             alt=""
             aria-hidden="true"
             className="h-7 w-7 shrink-0 object-contain opacity-90 transition-[filter,opacity] duration-200 dark:invert"
