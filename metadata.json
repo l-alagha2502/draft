@@ -1,0 +1,6 @@
+{
+  "name": "Draft™",
+  "description": "Make room for what matters. Draft brings together simple, local-first tools for focus, study and productivity.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
