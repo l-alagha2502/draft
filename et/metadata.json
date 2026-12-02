@@ -1,0 +1,6 @@
+{
+  "name": "Draft — Productivity & Exam Tools",
+  "description": "Draft productivity platform featuring Draft ET (Exam Tools): grade calculators, subject tracking, and exam planning with maximum customization and minimum effort.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
