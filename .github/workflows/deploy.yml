@@ -28,14 +28,14 @@ jobs:
         with:
           node-version: 20
 
-      # Build the existing Draft website
+      # Build existing Draft website
       - name: Install main dependencies
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
 
       - name: Build main website
         run: npm run build
 
-      # Build Draft ET separately
+      # Build Draft ET
       - name: Install ET dependencies
         working-directory: ./et
         run: npm install --no-audit --no-fund
@@ -44,7 +44,7 @@ jobs:
         working-directory: ./et
         run: npm run build
 
-      # Place ET inside the main website's deployment output
+      # Combine both websites
       - name: Combine ET with main website
         run: |
           mkdir -p ./dist/et
