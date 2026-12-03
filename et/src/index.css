@@ -1,0 +1,146 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --et-accent: #18181b;
+    --et-accent-fg: #ffffff;
+    --et-accent-subtle: #f4f4f5;
+    --et-accent-subtle-fg: #18181b;
+    --et-scrollbar-track: transparent;
+    --et-scrollbar-thumb: rgba(113, 113, 122, 0.22);
+    --et-scrollbar-thumb-area-hover: rgba(113, 113, 122, 0.34);
+    --et-scrollbar-thumb-hover: rgba(82, 82, 91, 0.54);
+    --et-scrollbar-thumb-active: color-mix(in srgb, var(--et-accent) 45%, #52525b);
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --et-accent: #f4f4f5;
+    --et-accent-fg: #09090b;
+    --et-accent-subtle: #27272a;
+    --et-accent-subtle-fg: #fafafa;
+    --et-scrollbar-track: transparent;
+    --et-scrollbar-thumb: rgba(161, 161, 170, 0.2);
+    --et-scrollbar-thumb-area-hover: rgba(161, 161, 170, 0.32);
+    --et-scrollbar-thumb-hover: rgba(212, 212, 216, 0.48);
+    --et-scrollbar-thumb-active: color-mix(in srgb, var(--et-accent) 52%, #a1a1aa);
+  }
+
+  html[data-accent="blue"] {
+    --et-accent: #2563eb;
+    --et-accent-fg: #ffffff;
+    --et-accent-subtle: #eff6ff;
+    --et-accent-subtle-fg: #1d4ed8;
+  }
+  html.dark[data-accent="blue"] {
+    --et-accent: #3b82f6;
+    --et-accent-fg: #ffffff;
+    --et-accent-subtle: rgba(59, 130, 246, 0.14);
+    --et-accent-subtle-fg: #93c5fd;
+  }
+
+  html[data-accent="emerald"] {
+    --et-accent: #059669;
+    --et-accent-fg: #ffffff;
+    --et-accent-subtle: #ecfdf5;
+    --et-accent-subtle-fg: #047857;
+  }
+  html.dark[data-accent="emerald"] {
+    --et-accent: #10b981;
+    --et-accent-fg: #022c22;
+    --et-accent-subtle: rgba(16, 185, 129, 0.14);
+    --et-accent-subtle-fg: #6ee7b7;
+  }
+
+  html[data-accent="amber"] {
+    --et-accent: #d97706;
+    --et-accent-fg: #ffffff;
+    --et-accent-subtle: #fffbeb;
+    --et-accent-subtle-fg: #b45309;
+  }
+  html.dark[data-accent="amber"] {
+    --et-accent: #f59e0b;
+    --et-accent-fg: #18181b;
+    --et-accent-subtle: rgba(245, 158, 11, 0.14);
+    --et-accent-subtle-fg: #fcd34d;
+  }
+
+  html[data-accent="violet"] {
+    --et-accent: #6d28d9;
+    --et-accent-fg: #ffffff;
+    --et-accent-subtle: #f5f3ff;
+    --et-accent-subtle-fg: #5b21b6;
+  }
+  html.dark[data-accent="violet"] {
+    --et-accent: #8b5cf6;
+    --et-accent-fg: #ffffff;
+    --et-accent-subtle: rgba(139, 92, 246, 0.14);
+    --et-accent-subtle-fg: #c4b5fd;
+  }
+
+  body {
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono, .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Custom scrollbars — WebKit / Blink (Chrome, Edge, Safari) */
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: var(--et-scrollbar-track);
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--et-scrollbar-thumb);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+
+  *:hover::-webkit-scrollbar-thumb {
+    background-color: var(--et-scrollbar-thumb-area-hover);
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: var(--et-scrollbar-thumb-hover);
+  }
+
+  *::-webkit-scrollbar-thumb:active {
+    background-color: var(--et-scrollbar-thumb-active);
+  }
+
+  *::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  /* Graceful fallback for Firefox & engines without ::-webkit-scrollbar */
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--et-scrollbar-thumb) var(--et-scrollbar-track);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
