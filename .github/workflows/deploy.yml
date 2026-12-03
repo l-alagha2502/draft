@@ -1,3 +1,4 @@
+
 name: Deploy to GitHub Pages
 
 on:
@@ -27,11 +28,27 @@ jobs:
         with:
           node-version: 20
 
-      - name: Install dependencies
+      # Build the existing Draft website
+      - name: Install main dependencies
         run: npm install --no-audit --no-fund
 
-      - name: Build
+      - name: Build main website
         run: npm run build
+
+      # Build Draft ET separately
+      - name: Install ET dependencies
+        working-directory: ./et
+        run: npm install --no-audit --no-fund
+
+      - name: Build ET
+        working-directory: ./et
+        run: npm run build
+
+      # Place ET inside the main website's deployment output
+      - name: Combine ET with main website
+        run: |
+          mkdir -p ./dist/et
+          cp -a ./et/dist/. ./dist/et/
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
